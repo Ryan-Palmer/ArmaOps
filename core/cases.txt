@@ -1,0 +1,178 @@
+# Expected inputs and answers for the ArmaOps maths. Plain text so that a version
+# in any language can be checked against it. Lines starting with # are comments.
+# Distances in metres, speeds in m/s, times in seconds, g = 9.80665.
+# Positions are: east north height. Bearings clockwise from north.
+
+# --- Targets no trajectory can reach ---
+# unreachable SPEED RANGE RISE
+unreachable 96.8 1000 0
+unreachable 96.8 1259 0
+unreachable 96.8 1585 0
+unreachable 96.8 1995 0
+unreachable 96.8 2512 0
+unreachable 96.8 3162 0
+unreachable 96.8 3981 0
+unreachable 96.8 5012 0
+unreachable 96.8 6310 0
+unreachable 96.8 7943 0
+unreachable 96.8 10000 0
+unreachable 96.8 12589 0
+unreachable 96.8 15849 0
+unreachable 96.8 19953 0
+unreachable 96.8 25119 0
+unreachable 96.8 31623 0
+unreachable 96.8 39811 0
+unreachable 96.8 50119 0
+unreachable 96.8 63096 0
+unreachable 96.8 79433 0
+unreachable 96.8 100000 0
+unreachable 120.4 100000 0
+unreachable 141.9 100000 0
+unreachable 106.7 100000 0
+unreachable 115.5 100000 0
+unreachable 124.3 100000 0
+unreachable 133.5 100000 0
+unreachable 138.0 100000 0
+unreachable 207.0 100000 0
+unreachable 299.0 100000 0
+unreachable 153.9 100000 0
+unreachable 243.0 100000 0
+unreachable 388.8 100000 0
+unreachable 648.0 100000 0
+unreachable 810.0 100000 0
+unreachable 96.8 100 1000
+unreachable 96.8 0 1000
+unreachable 0 100 0
+unreachable -1 100 0
+unreachable 96.8 -1 0
+
+# --- Targets that can be reached ---
+# reachable SPEED RANGE RISE
+reachable 96.8 100 0
+reachable 120.4 100 0
+reachable 141.9 100 0
+reachable 106.7 100 0
+reachable 115.5 100 0
+reachable 124.3 100 0
+reachable 133.5 100 0
+reachable 138.0 100 0
+reachable 207.0 100 0
+reachable 299.0 100 0
+reachable 153.9 100 0
+reachable 243.0 100 0
+reachable 388.8 100 0
+reachable 648.0 100 0
+reachable 810.0 100 0
+reachable 810 126 0
+reachable 810 158 0
+reachable 810 200 0
+reachable 810 251 0
+reachable 810 316 0
+reachable 810 398 0
+reachable 810 501 0
+reachable 810 631 0
+reachable 810 794 0
+reachable 810 1000 0
+reachable 810 1259 0
+reachable 810 1585 0
+reachable 810 1995 0
+reachable 810 2512 0
+reachable 810 3162 0
+reachable 810 3981 0
+reachable 810 5012 0
+reachable 810 6310 0
+reachable 810 7943 0
+reachable 810 10000 0
+reachable 810 12589 0
+reachable 810 15849 0
+reachable 810 19953 0
+reachable 810 25119 0
+reachable 810 31623 0
+reachable 810 39811 0
+reachable 810 50119 0
+reachable 810 63096 0
+reachable 96.8 100 -1000
+reachable 96.8 0 100
+reachable 96.8 0 -100
+
+# --- Both trajectories ---
+# Angles in radians. Impact angle is below horizontal, negative if still climbing.
+# solve SPEED RANGE RISE  low_elevation low_time low_impact  high_elevation high_time high_impact
+solve 96.8 100 0 0.0524247039 1.0344790808 0.0524247039 1.5183716229 19.7145835414 1.5183716229
+solve 115.5 1259 0 0.5911937264 13.1286868831 0.5911937264 0.9796026004 19.5575189441 0.9796026004
+solve 299 7943 0 0.5289126443 30.7697051369 0.5289126443 1.0418836825 52.6466265676 1.0418836825
+solve 810 63096 0 0.6158994485 95.4314219254 0.6158994485 0.9548968783 134.8403133391 0.9548968783
+solve 810 100 0 0.0007473444 0.1234568246 0.0007473444 1.5700489824 165.1939803700 1.5700489824
+solve 141.9 1000 100 0.3617301228 7.5348254541 0.1765227417 1.3087348565 27.2017478618 1.2946049326
+solve 141.9 1000 -100 0.1478288739 7.1249265246 0.3357081001 1.3232988005 28.7666716952 1.3347568792
+solve 141.9 200 100 0.5136849287 1.6183018059 -0.4109771133 1.5207590071 28.1795986598 1.5181258311
+solve 299 5000 350 0.3673765416 17.9180274868 0.2401239663 1.2733057868 57.0493300953 1.2607863589
+
+# --- Fire solutions for a weapon ---
+# weapon MIN_MILS MAX_MILS SPEED...      applies to the fire lines below it
+# fire  battery  target  bearing_mils  count
+# sol SPEED low|high elevation_mils time_of_flight      (count of these follow)
+# NATO mils, 6400 to a circle. This weapon is an Iron Front mortar.
+weapon 942 1547 96.8 120.4 141.9
+fire 0 0 0  0 250 0  0 3
+sol 96.8 high 1465 19.569023007
+sol 120.4 high 1513 24.466176390
+sol 141.9 high 1538 28.885667488
+fire 0 0 0  0 900 0  0 3
+sol 96.8 high 974 16.134220889
+sol 120.4 high 1267 23.251208187
+sol 141.9 high 1369 28.197986675
+fire 0 0 0  0 950 0  0 2
+sol 120.4 high 1245 23.074550779
+sol 141.9 high 1355 28.106587568
+fire 0 0 0  0 1000 0  0 2
+sol 120.4 high 1222 22.879737992
+sol 141.9 high 1341 28.008525912
+fire 0 0 0  0 1100 0  0 2
+sol 120.4 high 1173 22.424382453
+sol 141.9 high 1312 27.790910799
+fire 0 0 0  0 1400 0  0 2
+sol 120.4 high 966 19.955482409
+sol 141.9 high 1218 26.926993708
+fire 0 0 0  0 1450 0  0 1
+sol 141.9 high 1201 26.743793885
+fire 0 0 0  0 1950 0  0 1
+sol 141.9 high 962 23.449375504
+fire 0 0 0  0 2000 0  0 0
+fire 0 0 0  1000 0 0  1600 2
+sol 120.4 high 1222 22.879737992
+sol 141.9 high 1341 28.008525912
+fire 0 0 0  0 -1000 0  3200 2
+sol 120.4 high 1222 22.879737992
+sol 141.9 high 1341 28.008525912
+fire 0 0 0  -1000 0 0  4800 2
+sol 120.4 high 1222 22.879737992
+sol 141.9 high 1341 28.008525912
+fire 0 2000 0  0 1000 0  3200 2
+sol 120.4 high 1222 22.879737992
+sol 141.9 high 1341 28.008525912
+fire 0 20000 0  0 1000 0  3200 0
+fire 0 0 0  2000 0 0  1600 0
+fire 0 0 0  0 2050 0  0 0
+fire 0 0 0  3000 0 0  1600 0
+fire 0 0 0  0 3000 0  0 0
+fire 0 0 0  2121 2121 0  800 0
+
+# --- Where an observer's sighting puts a target ---
+# spot  observer  bearing_mils elevation_mils distance  expected_position
+spot 0 0 0  0 0 250     0 250 0
+spot 0 0 0  1600 0 2000  2000 0 0
+spot 0 0 0  3200 0 50    0 -50 0
+spot 0 0 0  4800 0 3000  -3000 0 0
+spot 100 200 30  0 1600 40   100 200 70
+spot 100 200 30  0 -1600 40  100 200 -10
+spot 0 0 0  800 800 2000   1000 1000 1414.213562373
+
+# --- Observer corrections ---
+# correct  observer  target  bearing_change_mils elevation_change_mils distance_change  expected_position
+correct 0 0 0  0 1000 0   1600 0 0    1000 0 0
+correct 0 0 0  1000 0 0   -1600 0 0   0 1000 0
+correct 0 0 0  0 1000 0   0 0 100     0 1100 0
+correct 0 0 0  0 1000 0   3200 0 -400  0 -600 0
+correct 500 500 0  500 1500 0  1600 0 0  1500 500 0
+correct 0 0 0  0 1000 0   0 800 0     0 707.106781187 707.106781187
