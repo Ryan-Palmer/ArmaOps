@@ -11,7 +11,6 @@ namespace ArmaOps.Droid.Example
         protected override void OnCreate(Bundle savedInstanceState)
         {
             base.OnCreate(savedInstanceState);
-            Xamarin.Essentials.Platform.Init(this, savedInstanceState);
             SetContentView(Resource.Layout.activity_example);
             if (savedInstanceState == null) LoadFragment(ExampleFragment.NewInstance());
         }

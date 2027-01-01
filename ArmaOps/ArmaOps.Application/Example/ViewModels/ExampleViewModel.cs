@@ -3,15 +3,16 @@ using ArmaOps.Application.Example.Services;
 using ArmaOps.Application.Example.ViewModels;
 using ArmaOps.Common;
 using ArmaOps.Domain.Example;
-using GalaSoft.MvvmLight.Command;
+using CommunityToolkit.Mvvm.Input;
 using Microsoft.FSharp.Core;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using static ArmaOps.Caching.CachingTypes;
 
 namespace ArmaOps.Application.Example.ViewModels
 {
-    public interface IExampleViewModel
+    public interface IExampleViewModel : INotifyPropertyChanged
     {
         string Title { get; }
         bool Loading { get; }
@@ -49,7 +50,7 @@ namespace ArmaOps.Application.Example.ViewModels
             get => _loading;
             private set
             {
-                Set(ref _loading, value);
+                SetProperty(ref _loading, value);
             }
         }
 
@@ -59,7 +60,7 @@ namespace ArmaOps.Application.Example.ViewModels
             get => _data;
             private set
             {
-                Set(ref _data, value);
+                SetProperty(ref _data, value);
             }
         }
 

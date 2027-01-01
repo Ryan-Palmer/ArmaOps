@@ -8,9 +8,8 @@ using AndroidX.SwipeRefreshLayout.Widget;
 using ArmaOps.Application.Example.ViewModels;
 using ArmaOps.Common;
 using ArmaOps.Droid.Common.Fragments;
-using GalaSoft.MvvmLight.Helpers;
 using System;
-using System.Collections.Generic;
+using System.ComponentModel;
 using AndroidX.AppCompat.Widget;
 #nullable enable
 
@@ -18,8 +17,6 @@ namespace ArmaOps.Droid.Example
 {
     public class ExampleFragment : LifetimeFragment
     {
-        readonly IList<Binding> _bindings = new List<Binding>();
-
         [InjectViewLifetime]
         IExampleViewModel? _viewModel;
 
@@ -106,19 +103,31 @@ namespace ArmaOps.Droid.Example
 
         void SetBindings()
         {
-            if (_viewModel != null && _toolbar != null)
-            {
-                _bindings.Add(this.SetBinding(() => _viewModel.Title, () => _toolbar.Title));
-                _bindings.Add(this.SetBinding(() => _viewModel.Loading).WhenSourceChanges(HandleLoadingChanged));
-                _bindings.Add(this.SetBinding(() => _viewModel.Data).WhenSourceChanges(HandleDataUpdated));
-            }
+            if (_viewModel == null) return;
+
+            _viewModel.PropertyChanged += HandlePropertyChanged;
+
+            if (_toolbar != null) _toolbar.Title = _viewModel.Title;
+            HandleLoadingChanged();
+            HandleDataUpdated();
         }
 
         void DetachBindings()
         {
-            foreach (var b in _bindings)
+            if (_viewModel != null)
+                _viewModel.PropertyChanged -= HandlePropertyChanged;
+        }
+
+        void HandlePropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            switch (e.PropertyName)
             {
-                b.Detach();
+                case nameof(IExampleViewModel.Loading):
+                    HandleLoadingChanged();
+                    break;
+                case nameof(IExampleViewModel.Data):
+                    HandleDataUpdated();
+                    break;
             }
         }
 

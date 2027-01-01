@@ -1,6 +1,6 @@
 ﻿using ArmaOps.Common;
 using ArmaOps.Domain.Example;
-using GalaSoft.MvvmLight.Command;
+using CommunityToolkit.Mvvm.Input;
 using static ArmaOps.Caching.CachingTypes;
 
 namespace ArmaOps.Application.Example.ViewModels

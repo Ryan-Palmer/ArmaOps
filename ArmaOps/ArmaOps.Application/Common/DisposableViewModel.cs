@@ -1,5 +1,5 @@
 ﻿using ArmaOps.Common;
-using GalaSoft.MvvmLight;
+using CommunityToolkit.Mvvm.ComponentModel;
 using System;
 
 namespace ArmaOps.Application.Common

@@ -1,10 +1,6 @@
 ﻿using Android.App;
 using Android.Runtime;
-using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Configuration;
 using System;
-using Xamarin.Essentials;
 using Microsoft.Extensions.DependencyInjection;
 #nullable enable
 
