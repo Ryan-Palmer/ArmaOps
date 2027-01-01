@@ -1,6 +1,7 @@
 ﻿using ArmaOps.Application;
 using ArmaOps.Common;
 using ArmaOps.Domain;
+using ArmaOps.Droid.Common;
 using ArmaOps.Droid.Example;
 using ArmaOps.Storage;
 using Autofac;
@@ -18,6 +19,7 @@ namespace ArmaOps.Droid
             services.ConfigureDomain();
             services.ConfigureApplication();
             services.ConfigureStorage();
+            services.AddTransient<IMainThreadDispatcher, MainThreadDispatcher>();
 
             var containerBuilder = new ContainerBuilder();
             containerBuilder.RegisterType<ExampleRecyclerViewAdapter>().OnRelease(a => a.Finish());

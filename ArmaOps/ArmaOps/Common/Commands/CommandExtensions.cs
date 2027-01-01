@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Reflection;
 using System.Text;
@@ -46,6 +47,9 @@ namespace ArmaOps.Droid.Common.Commands
         /// <param name="element">The element to which the command is added.</param>
         /// <param name="eventName">The name of the event that will be subscribed to to actuate the command.</param>
         /// <param name="command">The command that must be added to the element.</param>
+        // The events and Enabled property are found by reflection, so tell the trimmer to keep them
+        [DynamicDependency(DynamicallyAccessedMemberTypes.PublicEvents | DynamicallyAccessedMemberTypes.PublicProperties, typeof(View))]
+        [DynamicDependency(DynamicallyAccessedMemberTypes.PublicEvents, typeof(CompoundButton))]
         public static CommandDelegates SubscribeCommand(
             this object element,
             string eventName,
