@@ -9,6 +9,7 @@ library.
 | `MATHS.md` | The formulas |
 | `cases.txt` | Expected inputs and answers, independent of any language |
 | `test.c` | Runs `cases.txt` and checks each trajectory reaches its target |
+| `TESTS.md` | How these compare with the C# tests |
 
 Run the tests from this folder with `make test`, or without make:
 

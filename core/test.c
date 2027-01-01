@@ -129,7 +129,7 @@ static int run_cases(const char *path)
             expected_count = count;
             next = 0;
             check(found_count == expected_count, "number of solutions");
-            check_near(ao_radians_to_mils(
+            check_near(ao_radians_to_bearing_mils(
                            ao_to_polar(battery, target).azimuth),
                        v[0], 0.0, "bearing");
         } else if (!strcmp(word, "sol")) {
@@ -176,6 +176,80 @@ static int run_cases(const char *path)
                                                ao_mils_to_radians(v[1]),
                                                v[2]),
                         v[3], v[4], v[5]);
+        } else if (!strcmp(word, "angle")) {
+            char op;
+            double sum;
+            if (sscanf(rest, " %c %lf %lf %lf", &op, &v[0], &v[1], &v[2]) != 4) {
+                check(0, "bad line");
+                continue;
+            }
+            sum = ao_wrap(ao_mils_to_radians(v[1]));
+            sum = ao_wrap(ao_mils_to_radians(v[0]))
+                  + (op == '-' ? -sum : sum);
+            check_near(ao_radians_to_bearing_mils(sum), v[2], 0.0, "angle");
+        } else if (!strcmp(word, "weapon_valid")
+                   || !strcmp(word, "allowed")) {
+            double values[MAX_CHARGES];
+            ao_weapon w = {0.0, 0.0, values, 0};
+            int expected, n = 0;
+            double min, max, elevation = 0.0;
+            if (sscanf(rest, "%d %lf %lf%n", &expected, &min, &max, &n) != 3) {
+                check(0, "bad line");
+                continue;
+            }
+            rest += n;
+            w.min_elevation = ao_mils_to_radians(min);
+            w.max_elevation = ao_mils_to_radians(max);
+            if (word[0] == 'a') {
+                if (sscanf(rest, "%lf", &elevation) != 1) {
+                    check(0, "bad line");
+                    continue;
+                }
+                check(ao_elevation_allowed(&w, ao_mils_to_radians(elevation))
+                          == expected, "elevation allowed");
+            } else {
+                while (w.charge_count < MAX_CHARGES
+                       && sscanf(rest, "%lf%n", &values[w.charge_count], &n)
+                              == 1) {
+                    ++w.charge_count;
+                    rest += n;
+                }
+                check(ao_weapon_valid(&w) == expected, "weapon valid");
+            }
+        } else if (!strcmp(word, "polar")) {
+            ao_point origin, target;
+            ao_polar p;
+            if (sscanf(rest, "%lf %lf %lf %lf %lf %lf %lf %lf %lf",
+                       &origin.east, &origin.north, &origin.height,
+                       &target.east, &target.north, &target.height,
+                       &v[0], &v[1], &v[2]) != 9) {
+                check(0, "bad line");
+                continue;
+            }
+            p = ao_to_polar(origin, target);
+            check_near(p.azimuth, v[0], 1e-9, "azimuth");
+            check_near(p.elevation, v[1], 1e-9, "elevation");
+            check_near(p.distance, v[2], 1e-9 * v[2], "distance");
+        } else if (!strcmp(word, "roundtrip")) {
+            /* From an observer at the origin, sighting a target 1000 north. */
+            ao_point observer = {0.0, 0.0, 0.0};
+            ao_point target = {0.0, 1000.0, 0.0};
+            char result[8];
+            int times, i, same;
+            if (sscanf(rest, "%lf %lf %d %7s", &v[0], &v[1], &times, result)
+                != 4) {
+                check(0, "bad line");
+                continue;
+            }
+            for (i = 0; i < 2 * times; ++i) {
+                target = ao_observer_correction(
+                    observer, target,
+                    ao_mils_to_radians(i < times ? v[0] : v[1]), 0.0, 0.0);
+            }
+            same = fabs(target.east) < 1e-6
+                   && fabs(target.north - 1000.0) < 1e-6
+                   && fabs(target.height) < 1e-6;
+            check(same == !strcmp(result, "same"), "round trip");
         } else {
             check(0, "unknown kind of line");
         }
@@ -221,11 +295,28 @@ static void run_flights(void)
     }
 }
 
+/* Every whole mil survives conversion, and adding then taking away a bearing
+ * gets the other one back. */
+static void run_angles(void)
+{
+    int a;
+
+    for (a = 0; a < 6400; ++a) {
+        int b = (a * 37 + 11) % 6400;
+        double ra = ao_mils_to_radians(a), rb = ao_mils_to_radians(b);
+
+        check_near(ao_radians_to_bearing_mils(ra), a, 0.0, "mils round trip");
+        check_near(ao_radians_to_bearing_mils(ao_wrap(ra + rb) - ra), b, 0.0,
+                   "add then subtract");
+    }
+}
+
 int main(int argc, char **argv)
 {
     if (!run_cases(argc > 1 ? argv[1] : "cases.txt")) {
         return 1;
     }
+    run_angles();
     run_flights();
     printf("%d checks, %d failed\n", checks, failures);
     return failures ? 1 : 0;

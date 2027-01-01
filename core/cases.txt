@@ -176,3 +176,76 @@ correct 0 0 0  0 1000 0   0 0 100     0 1100 0
 correct 0 0 0  0 1000 0   3200 0 -400  0 -600 0
 correct 500 500 0  500 1500 0  1600 0 0  1500 500 0
 correct 0 0 0  0 1000 0   0 800 0     0 707.106781187 707.106781187
+
+# --- Angles ---
+# angle OP A_mils B_mils result_mils   (result is a bearing, 0 to 6399)
+angle + -1 0 6399
+angle + 6400 0 0
+angle + 0 0 0
+angle + 6399 0 6399
+angle + 2147483647 2147483647 4094
+angle + -2147483648 -2147483648 2304
+angle + 6300 100 0
+angle - 2147483647 2147483647 0
+angle - -2147483648 -2147483648 0
+angle - -2147483648 2147483647 2305
+angle - 2147483647 -2147483648 4095
+angle - 0 100 6300
+angle - 0 0 0
+
+# --- Weapons ---
+# weapon_valid 1|0  min_mils max_mils  speed...
+weapon_valid 1  -1 1  0 1 2
+weapon_valid 0  -1 1  -1
+weapon_valid 0  -1 1
+weapon_valid 0  2 1  0 1 2
+# allowed 1|0  min_mils max_mils  elevation_mils
+allowed 1  1 3  2
+allowed 0  1 2  3
+allowed 0  1 2  0
+
+# --- Polar form of a position ---
+# polar  origin  target  azimuth_rad elevation_rad distance
+polar 0 0 0  0 1 0       0 0 1
+polar 0 0 0  0 2 0       0 0 2
+polar 0 0 0  0 10000 0   0 0 10000
+polar 0 0 0  0 -10000 0  3.14159265358979323846 0 10000
+polar 0 0 0  0 1.3407807929942596e154 0   0 0 1.3407807929942596e154
+polar 0 0 0  0 -1.3407807929942596e154 0  3.14159265358979323846 0 1.3407807929942596e154
+polar 0 0 0  0 0 1       0 1.57079632679489661923 1
+polar 0 0 0  0 0 -1      0 -1.57079632679489661923 1
+spot 0 0 0  0 0 1       0 1 0
+spot 0 0 0  0 800 1.41421356237309504880   0 1 1
+
+# --- Corrections and then their reverse, target 1000 north ---
+# roundtrip  bearing_change_mils  reverse_change_mils  times  same|differs
+roundtrip 1600 -1600 1 same
+roundtrip 1600 -1600 2 same
+roundtrip 8000 -8000 2 same
+roundtrip 1234 -1234 2 same
+roundtrip 5678 -5678 2 same
+roundtrip 1600 -1601 1 differs
+
+# --- Absurdly large or negative input ---
+unreachable 1.7976931348623157e308 1.7976931348623157e308 1.7976931348623157e308
+unreachable -1.7976931348623157e308 -1.7976931348623157e308 -1.7976931348623157e308
+
+# --- More targets out of the mortar's reach ---
+weapon 942 1547 96.8 120.4 141.9
+fire 0 0 0  2050 0 0  1600 0
+fire 0 0 0  0 50 0  0 0
+fire 0 0 0  50 0 0  1600 0
+fire 0 0 0  0 -50 0  3200 0
+fire 0 0 0  -50 0 0  4800 0
+fire 0 0 0  0 2000 0  0 0
+fire 0 0 0  2000 0 0  1600 0
+fire 0 0 0  0 -2000 0  3200 0
+fire 0 0 0  -2000 0 0  4800 0
+fire 0 0 0  0 2050 0  0 0
+fire 0 0 0  2050 0 0  1600 0
+fire 0 0 0  0 -2050 0  3200 0
+fire 0 0 0  -2050 0 0  4800 0
+fire 0 0 0  0 3000 0  0 0
+fire 0 0 0  3000 0 0  1600 0
+fire 0 0 0  0 -3000 0  3200 0
+fire 0 0 0  -3000 0 0  4800 0

@@ -62,6 +62,9 @@ double ao_radians_to_mils(double radians);
 /* Brings an angle into the range 0 to 2 pi. Use it for bearings. */
 double ao_wrap(double radians);
 
+/* A bearing in whole NATO mils, 0 to 6399. */
+double ao_radians_to_bearing_mils(double radians);
+
 ao_polar ao_to_polar(ao_point origin, ao_point target);
 ao_point ao_from_polar(ao_point origin, ao_polar polar);
 
@@ -76,6 +79,13 @@ ao_point ao_observer_correction(ao_point observer, ao_point target,
  * `high` if the target can be reached, otherwise 0 and leaves them alone. */
 int ao_solve(double speed, double range, double rise,
              ao_trajectory *low, ao_trajectory *high);
+
+/* 1 if there is at least one charge, no speed is negative and the minimum
+ * elevation is not above the maximum. */
+int ao_weapon_valid(const ao_weapon *weapon);
+
+/* 1 if the elevation is within the weapon's limits, inclusive. */
+int ao_elevation_allowed(const ao_weapon *weapon, double elevation);
 
 /* Every charge and arc that the weapon can use to hit the target, in charge
  * order, low arc before high. Writes at most `capacity` entries to `out` and

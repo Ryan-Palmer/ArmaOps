@@ -24,6 +24,13 @@ double ao_wrap(double radians)
     return wrapped < 2.0 * AO_PI ? wrapped : 0.0;
 }
 
+double ao_radians_to_bearing_mils(double radians)
+{
+    /* Just short of a full circle rounds to 6400, which is 0. */
+    double mils = ao_radians_to_mils(ao_wrap(radians));
+    return mils < 2.0 * MILS_PER_HALF_CIRCLE ? mils : 0.0;
+}
+
 ao_polar ao_to_polar(ao_point origin, ao_point target)
 {
     double east = target.east - origin.east;
@@ -100,6 +107,28 @@ int ao_solve(double speed, double range, double rise,
     return 1;
 }
 
+int ao_weapon_valid(const ao_weapon *weapon)
+{
+    size_t i;
+
+    if (weapon->charge_count == 0
+        || !(weapon->min_elevation <= weapon->max_elevation)) {
+        return 0;
+    }
+    for (i = 0; i < weapon->charge_count; ++i) {
+        if (!(weapon->charge_speeds[i] >= 0.0)) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+int ao_elevation_allowed(const ao_weapon *weapon, double elevation)
+{
+    return elevation >= weapon->min_elevation
+        && elevation <= weapon->max_elevation;
+}
+
 size_t ao_fire_solutions(const ao_weapon *weapon,
                          ao_point battery, ao_point target,
                          ao_solution *out, size_t capacity)
@@ -119,8 +148,7 @@ size_t ao_fire_solutions(const ao_weapon *weapon,
             continue;
         }
         for (arc = AO_LOW; arc <= AO_HIGH; ++arc) {
-            if (paths[arc].elevation < weapon->min_elevation
-                || paths[arc].elevation > weapon->max_elevation) {
+            if (!ao_elevation_allowed(weapon, paths[arc].elevation)) {
                 continue;
             }
             if (count < capacity) {
